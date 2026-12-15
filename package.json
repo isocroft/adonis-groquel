@@ -50,7 +50,7 @@
     "@adonisjs/ace": "^5.1.0",
     "@adonisjs/fold": "^4.1.0",
     "@adonisjs/framework": "^5.0.13",
-    "@adonisjs/lucid": "^6.3.0",
+    "@adonisjs/lucid": "^22.5.1",
     "@adonisjs/redis": "^2.1.0",
     "@adonisjs/sink": "^1.1.0",
     "ioredis": "^4.28.5",
