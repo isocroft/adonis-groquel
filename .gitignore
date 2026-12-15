@@ -1,0 +1,11 @@
+node_modules
+coverage
+.nyc_output
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+*.tgz
+*.sqlite
+.env
+.DS_Store

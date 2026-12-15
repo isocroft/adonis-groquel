@@ -1,0 +1,70 @@
+{
+  "name": "adonis-groquel",
+  "version": "0.0.1",
+  "description": "A chain of query handlers (cache, database, your own) behind one repository interface, with idempotent writes, for AdonisJS 4 apps using Lucid",
+  "main": "index.js",
+  "files": [
+    "src",
+    "config",
+    "commands",
+    "providers",
+    "templates",
+    "instructions.js",
+    "instructions.md",
+    "index.js"
+  ],
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "lint": "standard",
+    "pretest": "npm run lint",
+    "test": "node japaFile.js",
+    "test:pg": "GROQUEL_TEST_DB=pg node japaFile.js"
+  },
+  "keywords": [
+    "adonisjs",
+    "cache",
+    "redis",
+    "repository",
+    "idempotency",
+    "chain-of-responsibility"
+  ],
+  "author": "Ifeora Okechukwu <isocroft@gmail.com> (https://isocroft.vercel.app)",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "standard": {
+    "globals": [
+      "use",
+      "make"
+    ]
+  },
+  "peerDependencies": {
+    "@adonisjs/fold": "^4.0.9",
+    "@adonisjs/lucid": "^6.1.4",
+    "@adonisjs/redis": "^2.0.7"
+  },
+  "devDependencies": {
+    "@adonisjs/ace": "^5.1.0",
+    "@adonisjs/fold": "^4.1.0",
+    "@adonisjs/framework": "^5.0.13",
+    "@adonisjs/lucid": "^6.3.0",
+    "@adonisjs/redis": "^2.1.0",
+    "@adonisjs/sink": "^1.1.0",
+    "ioredis": "^4.28.5",
+    "japa": "^2.0.10",
+    "pg": "^8.11.3",
+    "sqlite3": "^5.1.7",
+    "standard": "^17.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/isocroft/adonis-groquel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isocroft/adonis-groquel/issues"
+  },
+  "homepage": "https://github.com/isocroft/adonis-groquel#readme"
+}
