@@ -2,7 +2,7 @@
 
 ## 0.0.1
 
-First release: a port of [laravel-groquel](https://github.com/isocroft/laravel-groquel) v0.0.1 to AdonisJS 4 (Lucid / knex, ioredis).
+First release: a port of [laravel-groquel](https://github.com/isocroft/laravel-groquel) v0.0.1 to AdonisJS 4.
 
 - Handler chain: `StorageQueryTaskHandler`, `StorageQueryTaskHandlersManager`, `CacheQueryTaskHandler`, `DatabaseQueryTaskHandler`.
 - `LucidQueryBuilderTask` for Lucid query builders, knex query builders and callbacks; `setQueryKey(key, tables)`.

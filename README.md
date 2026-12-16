@@ -1,10 +1,10 @@
 # adonis-groquel
 
-A system of handlers used to make data access from I/O sources more efficient for AdonisJS apps.
+A system of handlers used to make data access from I/O sources more efficient for AdonisJS v4.0+ apps.
 
 Groquel sends each database query through a **chain of handlers**: a cache, a materialized view, a REST API, your SQL database. The first handler that can answer, does. Your controllers call a repository; they never decide where the data comes from.
 
-This package is the AdonisJS 4 port of [laravel-groquel](https://github.com/isocroft/laravel-groquel), for apps on [Lucid](https://legacy.adonisjs.com/docs/4.1/lucid) (knex under the hood) with [@adonisjs/redis](https://legacy.adonisjs.com/docs/4.1/redis) (ioredis under the hood).
+This package is the AdonisJS 4 port of [laravel-groquel](https://github.com/isocroft/laravel-groquel), for apps on [Lucid](https://legacy.adonisjs.com/docs/4.1/lucid with [@adonisjs/redis](https://legacy.adonisjs.com/docs/4.1/redis).
 
 - Read-through caching with store-agnostic invalidation: writes invalidate every cached read of the tables they touch.
 - Cache hits and replays come back as **Lucid models and serializers**, not plain objects.
@@ -12,7 +12,7 @@ This package is the AdonisJS 4 port of [laravel-groquel](https://github.com/isoc
 - An HTTP middleware that replays the first response to a retried request.
 - Rollback-safe caching: reads cached from data that is later rolled back are forgotten.
 
-> **Status:** 0.0.1. The API may still change.
+> **Status:** 0.0.1. The API may still change in the future.
 
 ## Contents
 
@@ -37,7 +37,7 @@ This package is the AdonisJS 4 port of [laravel-groquel](https://github.com/isoc
 Groquel needs AdonisJS 4.1 with `@adonisjs/lucid` 6.x, and `@adonisjs/redis` 2.x for the Redis cache driver.
 
 ```bash
-adonis install adonis-groquel
+adonis install adonisjs-groquel
 ```
 
 `adonis install` runs `npm install`, then copies `config/groquel.js` and a migration for the idempotency table into your app. Then:
@@ -48,11 +48,11 @@ adonis install adonis-groquel
 const providers = [
   '@adonisjs/lucid/providers/LucidProvider',
   '@adonisjs/redis/providers/RedisProvider', // for the redis cache driver
-  'adonis-groquel/providers/GroquelProvider'
+  'adonisjs-groquel/providers/GroquelProvider'
 ]
 
 const aceProviders = [
-  'adonis-groquel/providers/GroquelCommandsProvider'
+  'adonisjs-groquel/providers/GroquelCommandsProvider'
 ]
 ```
 
@@ -70,7 +70,7 @@ const namedMiddleware = {
 adonis migration:run
 ```
 
-Installed with plain `npm install adonis-groquel`? Copy `config/groquel.js` and `templates/groquel_idempotency_keys_schema.js` (into `database/migrations`) from the package yourself.
+Installed with plain `npm install adonisjs-groquel`? Copy `config/groquel.js` and `templates/groquel_idempotency_keys_schema.js` (into `database/migrations`) from the package yourself.
 
 ## Configuration
 
@@ -120,7 +120,7 @@ A `StorageQueryTaskHandlersManager` links handlers in the order you give them an
 
 ```js
 const Groquel = use('Groquel')
-const { StorageQueryTaskHandlersManager } = require('adonis-groquel')
+const { StorageQueryTaskHandlersManager } = require('adonisjs-groquel')
 
 const chain = new StorageQueryTaskHandlersManager([
   cacheHandler,     // asked first
@@ -138,7 +138,7 @@ const result = await chain.execute(task)
 A task wraps *what* to run without running it yet. `LucidQueryBuilderTask` holds a Lucid query builder, a knex query builder (`Database.table()`), or a callback, plus the method to call on it: the **trigger**.
 
 ```js
-const { LucidQueryBuilderTask } = require('adonis-groquel')
+const { LucidQueryBuilderTask } = require('adonisjs-groquel')
 const Post = use('App/Models/Post')
 const Database = use('Database')
 
@@ -214,7 +214,7 @@ Extend `SQLDatabaseTableRepository` once per model. Its helpers record tasks; no
 
 ```js
 // app/Repositories/PostRepository.js
-const { SQLDatabaseTableRepository } = require('adonis-groquel')
+const { SQLDatabaseTableRepository } = require('adonisjs-groquel')
 
 class PostRepository extends SQLDatabaseTableRepository {
   getRootModel () {
@@ -238,7 +238,7 @@ class PostRepository extends SQLDatabaseTableRepository {
   }
 }
 
-module.exports = PostRepository
+module.exports = PostRepository;
 ```
 
 Bind it with its own handlers, e.g. in `start/hooks.js` or a provider:
@@ -341,7 +341,10 @@ async store ({ request, response }) {
     return response.header('X-Idempotent-Replay', task.isIdempotentReplay() ? 'true' : 'false').json(results)
   } catch (error) {
     if (error.name === 'IdempotencyError') {
-      return response.status(error.status).json({ message: error.message }) // 409, 412 or 422
+      // `error.status`: 409, 412 or 422
+      return response.status(error.status).json{         
+        message: error.message
+      });
     }
     throw error
   }
@@ -413,7 +416,7 @@ The middleware uses `http:` scopes and query-level writes use `query:` scopes, s
 Extend `StorageQueryTaskHandler` and implement four hooks. Here a REST API answers one read and passes everything else on:
 
 ```js
-const { StorageQueryTaskHandler } = require('adonis-groquel')
+const { StorageQueryTaskHandler } = require('adonisjs-groquel')
 const axios = require('axios')
 
 class RestApiQueryTaskHandler extends StorageQueryTaskHandler {

@@ -1,5 +1,5 @@
 {
-  "name": "adonis-groquel",
+  "name": "adonisjs-groquel",
   "version": "0.0.1",
   "description": "A chain of query handlers (cache, database, your own) behind one repository interface, with idempotent writes, for AdonisJS 4 apps using Lucid",
   "main": "index.js",
